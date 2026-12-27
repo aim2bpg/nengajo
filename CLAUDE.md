@@ -37,14 +37,17 @@
   直した後の試し刷りと、うら面の印刷は未確認
 - 実物の写真（iPhone の写真を含む）
 - Windows / Mac の実機、Safari、スマホの実機
-- GitHub Pages に置いた状態
+- 公開ページ（https://aim2bpg.github.io/nengajo/）のブラウザでの表示と動作。
+  「理由」の中の注意書きの見え方を含む
+
+## 公開の状態
+
+- リポジトリは https://github.com/aim2bpg/nengajo （public、MIT License）
+- `main` に push すると `.github/workflows/pages.yml` が組み立てて Pages に公開する
 
 ## 残っている作業
 
-- GitHub のリポジトリを作って push する
-- ライセンスを決めて `LICENSE` を置く（自作部分は未指定。持ち主に決めてもらう）
-- Pages で公開する方法を決める（例: `dist/site/` の中身を `docs/` にコピーして公開、または Actions）。
-  組み立ては `python3 build.py --url https://ユーザー名.github.io/リポジトリ名/`
-- 公開後: Search Console に `sitemap.xml` を登録、実機で表示と印刷を確認
+- Search Console に `https://aim2bpg.github.io/nengajo/sitemap.xml` を登録する
+- 試し刷りと実機で、表示と印刷を確認する（上の「まだ確認していないこと」）
 - 任意: 郵便番号データ更新の自動化（今は `tools/update_zip.py` を年1回、手で実行）
 - 毎年: `src/site/ogp.png` に年と干支の絵が入っているので、必要なら差し替える
