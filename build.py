@@ -133,7 +133,7 @@ def build(debug=False, url=None, repo=None):
     if not debug:
         # 全体を関数で包み、内部の名前がブラウザの機能（print など）を上書きしないようにする
         js = '(()=>{\n"use strict";\n' + js + "\n})();\n"
-    licenses = "".join(read(p) + "\n" for p in sorted((SRC / "fonts").glob("LICENSE-*.txt")))
+    licenses = "".join(read(p) + "\n" for p in [ROOT / "LICENSE", *sorted((SRC / "fonts").glob("LICENSE-*.txt"))])
     css = "".join(read(p) for p in sorted((SRC / "styles").glob("*.css")))
     page = read(SRC / "index.html")
     for key, value in {
