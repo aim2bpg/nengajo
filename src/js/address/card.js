@@ -1,11 +1,11 @@
 /* ---------- 宛名面を組み立てる（寸法は mm） ---------- */
 const FONTS = {
-  mincho: '"Yu Mincho","游明朝","Hiragino Mincho ProN","MS Mincho","Noto Serif CJK JP",serif',
+  mincho: '"Yu Mincho","游明朝","Hiragino Mincho ProN","MS Mincho","Noto Serif CJK JP","NengaMincho",serif',
   kyokasho:
-    '"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","YuKyokasho","游教科書体","Klee","Yu Mincho",serif',
-  gyosho: '"HGP行書体","HG行書体","HGGyoshotai","AR行書体","Yu Mincho",serif',
-  maru: '"HG丸ｺﾞｼｯｸM-PRO","HGMaruGothicMPRO","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif',
-  gothic: '"Yu Gothic","游ゴシック","Hiragino Sans",Meiryo,"Noto Sans CJK JP",sans-serif',
+    '"UD Digi Kyokasho N-R","UD デジタル 教科書体 N-R","YuKyokasho","游教科書体","Klee","Yu Mincho","NengaMincho",serif',
+  gyosho: '"HGP行書体","HG行書体","HGGyoshotai","AR行書体","Yu Mincho","NengaMincho",serif',
+  maru: '"HG丸ｺﾞｼｯｸM-PRO","HGMaruGothicMPRO","Hiragino Maru Gothic ProN","BIZ UDPGothic","NengaMaru",sans-serif',
+  gothic: '"Yu Gothic","游ゴシック","Hiragino Sans",Meiryo,"Noto Sans CJK JP","NengaMaru",sans-serif',
 };
 function addr(s) {
   s = (s || "").normalize("NFKC");
