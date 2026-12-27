@@ -151,7 +151,7 @@ function makeFront(r) {
     );
     d.dataset.g = "name";
   });
-  /* 差出人 */
+  /* 差出人。左上は料額印面と絵柄があるので、上端を 64mm より下にする */
   if (S.showSender) {
     const sn = (S.name || "").trim().split(/[\s　]+/),
       ssei = sn.length > 1 ? sn[0] : "",
@@ -173,8 +173,8 @@ function makeFront(r) {
           body,
           [{ t: ssei, hide: i > 0 }, { t: "　" }, { t: m, len: ml }],
           x + ri * step,
-          62,
-          56,
+          68,
+          50,
           4.6,
           2.2,
           "flex-end",
@@ -183,12 +183,12 @@ function makeFront(r) {
       });
     x += (S.name ? mem.length * step : 0) + 1;
     if (S.a2) {
-      const d = vline(body, [{ t: addr(S.a2) }], x, 56, 62, 3.2, 2, "flex-end");
+      const d = vline(body, [{ t: addr(S.a2) }], x, 68, 50, 3.2, 2, "flex-end");
       d.dataset.g = "saddr";
       x += 4.5;
     }
     if (S.a1) {
-      const d = vline(body, [{ t: addr(S.a1) }], x, 50, 68, 3.2, 2);
+      const d = vline(body, [{ t: addr(S.a1) }], x, 64, 54, 3.2, 2);
       d.dataset.g = "saddr";
     }
     zipBoxes(
@@ -215,10 +215,13 @@ function mock(c) {
   };
   add("left:7mm;top:4mm;width:19mm;font-size:3mm", "郵便はがき");
   add(
-    "left:7mm;top:10mm;width:19mm;height:22mm;border:.3mm dashed #c8362c;font-size:3.5mm;line-height:22mm",
+    "left:5mm;top:10mm;width:22.5mm;height:25mm;border:.3mm dashed #c8362c;font-size:3.5mm;line-height:25mm",
     "切手",
   );
-  add("left:7mm;top:34mm;width:19mm;font-size:6mm", "年賀");
+  add(
+    "left:5mm;top:37mm;width:22.5mm;height:23mm;border:.3mm dashed #c8362c;font-size:6mm;line-height:23mm",
+    "年賀",
+  );
   add(
     "left:4mm;right:4mm;top:132mm;height:12mm;border:.3mm dashed #c8362c;font-size:3mm;line-height:12mm",
     "お年玉くじの位置",
