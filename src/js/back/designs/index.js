@@ -1,0 +1,28 @@
+/* ---------- デザインの一覧（並び順）。中身は同じフォルダの各ファイル ---------- */
+const ART = {};
+const GALLERY = [
+  "kraft",
+  "kirie",
+  "suisai",
+  "gyoretsu",
+  "hata",
+  "cork",
+  "futo",
+  "patch",
+  "kon",
+  "ookiji",
+  "techo",
+  "namiwaku",
+  "nifuda",
+  "yohaku3",
+  "grid",
+  "film",
+  "felt",
+  "rakugaki",
+  "kokuban",
+  "chigiri",
+  "hanko",
+  "daishi",
+  "airmail",
+  "fuji",
+];

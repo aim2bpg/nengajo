@@ -1,0 +1,116 @@
+@media print {
+  #ask {
+    display: none !important;
+  }
+  body {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+  header,
+  main {
+    display: none !important;
+  }
+  #print {
+    position: static;
+  }
+  .card {
+    page-break-after: always;
+    break-after: page;
+  }
+  .card:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+/* 左側は表も裏も同じ段組み：はがきの位置と大きさを変えない */
+.stage .slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.stage .slot p {
+  margin: 0;
+}
+.stage .top {
+  flex: 0 0 36px;
+}
+.stage .nline {
+  flex: 0 0 22px;
+}
+.stage .acts {
+  flex: 0 0 46px;
+  margin-top: 2px;
+}
+.stage .under {
+  flex: 0 0 20px;
+  margin-top: 2px;
+}
+.stage .setup {
+  margin-top: 6px;
+}
+.mlabel {
+  font-family: "NengaMaru", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: var(--sumi);
+}
+#adjust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+#adjust[hidden] {
+  display: none;
+}
+#adjust .note {
+  margin: 0;
+}
+.stage .view {
+  container-type: size;
+}
+#bprev {
+  width: min(calc(100cqw - 12px), calc((100cqh - 12px) * var(--ar, 0.6757)));
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+#pDesign .photo-row {
+  margin: 0 0 8px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-height: 700px) {
+  #pDesign .photo-row {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+  }
+  #pDesign .photo-row .big {
+    height: 46px;
+  }
+}
+#year {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+  border-bottom: 1px dashed #bfb29c;
+  border-radius: 0;
+}

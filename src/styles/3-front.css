@@ -1,0 +1,185 @@
+/* 宛名面の画面：はがきを大きく、右は中身の高さにそろえる */
+#front:has(.steps:not(.loaded)) .stage :is(#prev, #next, .acts, .under) {
+  visibility: hidden;
+}
+#front:has(.steps:not(.loaded)) .stage #pos {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: var(--sumi);
+}
+#front .steps,
+#back .steps {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#front .pane {
+  flex: 0 1 auto;
+}
+#front .steps:not(.loaded) .pane#pList {
+  flex: 1;
+}
+.sheetbox {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#front .steps:not(.loaded) .sheetbox {
+  display: none;
+}
+#pList .tw {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(170px, 21vh);
+}
+#listbox {
+  flex: 0 1 auto;
+}
+#sheet {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--c, 4), auto);
+  justify-content: start;
+  align-content: start;
+  gap: 10px;
+  overflow: hidden;
+}
+#sheet button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  background: none;
+  padding: 3px 6px;
+  border-radius: 8px;
+}
+#sheet button.on {
+  background: var(--shu-pale);
+  box-shadow: inset 0 0 0 2px var(--shu);
+}
+.mini {
+  overflow: hidden;
+  box-shadow: 0 1px 6px #3c2a1438;
+  text-align: left;
+  flex: 0 0 auto;
+}
+.mini .card {
+  transform-origin: 0 0;
+}
+#sheet button > span {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--nezu);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#sheet button > span.bad {
+  color: #b00020;
+  font-weight: bold;
+}
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  overflow: auto;
+}
+.empty ol {
+  list-style: none;
+  counter-reset: s;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.empty li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 10px;
+}
+.empty li::before {
+  content: counter(s);
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--shu-pale);
+  color: var(--shu);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+.empty li span,
+.empty p {
+  font-size: 12px;
+  color: var(--nezu);
+  margin: 0;
+}
+.empty table {
+  width: auto;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.empty p {
+  margin-top: 12px;
+}
+#front .steps.loaded .empty {
+  display: none;
+}
+@media (max-width: 860px) {
+  .four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 860px), (max-height: 520px) {
+  #front .steps {
+    flex: none;
+  }
+  #sheet {
+    height: 260px;
+    flex: none;
+  }
+  body {
+    display: block;
+    height: auto;
+    overflow: auto;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .page.on {
+    height: auto;
+    flex-direction: column;
+  }
+  .stage {
+    width: 100%;
+  }
+  .view {
+    flex: 0 0 auto;
+    height: 80vh;
+  }
+  .pane {
+    overflow: visible;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+  #arts {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 170px;
+  }
+  .pager {
+    display: none;
+  }
+}

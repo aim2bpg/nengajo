@@ -1,0 +1,242 @@
+/* 2026-12 見直し：読まなくても分かる画面 */
+.ic {
+  width: 1.35em;
+  height: 1.35em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stage {
+  background: var(--desk) radial-gradient(#3c2a1412 1.1px, transparent 1.2px) 0 0/14px 14px;
+}
+.q,
+.tile b,
+header h1,
+#front .stage #pos {
+  font-family: "NengaMaru", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+}
+button.act,
+button.sub,
+#bsave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+button.act,
+button.sub,
+.tile,
+.tabs button,
+.chips button,
+#arts button {
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.12s;
+}
+button.act:active,
+button.sub:active,
+.tile:active {
+  transform: translateY(1px);
+}
+.q {
+  margin: 0 0 6px !important;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+}
+.pane .tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-height: 190px;
+  margin: 0;
+  padding: 18px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--sumi);
+  cursor: pointer;
+  letter-spacing: 0;
+}
+.pane .tile:hover {
+  border-color: var(--shu);
+  background: var(--shu-pale);
+}
+.tile .ic {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.4;
+  color: var(--shu);
+}
+.tile b {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.tile span {
+  font-size: 12px;
+  color: var(--nezu);
+  font-weight: normal;
+}
+.pane .tile.main {
+  background: var(--shu);
+  border-color: var(--shu);
+  color: #fff;
+}
+.pane .tile.main:hover {
+  background: var(--shu-d);
+}
+.tile.main .ic {
+  color: #fff;
+}
+.tile .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: var(--sumi);
+  border-radius: 6px;
+  padding: 3px 10px 3px 4px;
+}
+.fname i {
+  font: bold 9px/1 sans-serif;
+  font-style: normal;
+  color: #fff;
+  background: #2f7d4f;
+  border-radius: 3px;
+  padding: 4px;
+}
+#front .stage .actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.actions em {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--shu-pale);
+  color: var(--shu);
+  font-size: 11px;
+}
+.actions .act em,
+.actions .hot em {
+  background: #fff;
+}
+.setup {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex: 0 0 auto;
+}
+.setup span {
+  font-size: 11px;
+  color: var(--nezu);
+  background: #ffffffb0;
+  border: 1px dashed #bfb29c;
+  border-radius: 7px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.setup b {
+  margin-left: 5px;
+  font-size: 12.5px;
+  color: var(--sumi);
+}
+.note.ok {
+  color: #2f6b40;
+  font-weight: bold;
+}
+#dirty {
+  margin-top: 5px;
+}
+.photo-row .big {
+  flex-direction: row;
+  gap: 8px;
+}
+.photo-row:has(#thumbs:empty) .big {
+  background: var(--shu);
+  border: 1.5px solid var(--shu);
+  color: #fff;
+  font-size: 16px;
+  padding: 0 34px;
+}
+#thumbs:empty::before {
+  content: "まとめて選べます" !important;
+}
+#keigo {
+  color: var(--shu);
+  font-weight: bold;
+}
+@media (max-width: 1150px) {
+  #front .stage .actions button {
+    padding: 8px 7px;
+    font-size: 11.5px;
+  }
+  #front .stage .actions .ic {
+    display: none;
+  }
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .pane .tile {
+    min-height: 0;
+    flex-direction: row;
+    padding: 10px;
+  }
+  .tile .ic {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-height: 700px) {
+  .setup {
+    margin-top: 5px;
+  }
+}
+.hright {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#getfile {
+  font-size: 12px;
+  color: var(--shu);
+  border: 1px solid #cfa69d;
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#getfile:hover {
+  background: var(--shu-pale);
+}
+@media (max-width: 1150px) {
+  #getfile {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  #privacy summary .ic {
+    display: none;
+  }
+}

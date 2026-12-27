@@ -1,0 +1,147 @@
+#privacy {
+  position: relative;
+  font-size: 12.5px;
+}
+#privacy summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eaf3ec;
+  border: 1px solid #c5ddcb;
+  color: #24593a;
+  font-size: 12.5px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#privacy summary::-webkit-details-marker {
+  display: none;
+}
+#privacy summary u {
+  font-weight: normal;
+  margin-left: 4px;
+}
+#privacy .why {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: 370px;
+  max-width: 92vw;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px #3c2a1438;
+  padding: 14px 16px;
+  text-align: left;
+}
+#privacy ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: w;
+  display: grid;
+  gap: 11px;
+}
+#privacy li {
+  counter-increment: w;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: 9px;
+}
+#privacy li::before {
+  content: counter(w);
+  grid-row: span 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #eaf3ec;
+  color: #24593a;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+#privacy li b {
+  font-size: 13px;
+}
+#privacy li span {
+  color: var(--nezu);
+  font-size: 12px;
+  line-height: 1.55;
+}
+#privacy p {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+}
+@media (max-width: 860px) {
+  #privacy .why {
+    right: auto;
+    left: 0;
+  }
+}
+#ask {
+  border: 0;
+  border-radius: 18px;
+  padding: 22px 24px;
+  width: min(420px, 92vw);
+  box-shadow: 0 24px 70px #3c2a1455;
+  color: var(--sumi);
+}
+#ask::backdrop {
+  background: #2a211866;
+}
+#ask h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-family: "NengaMaru", "Hiragino Sans", sans-serif;
+}
+#ask ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+#ask li {
+  background: #fff6e0;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+#ask div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+#repo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--nezu);
+}
+#repo:hover {
+  background: #efeae0;
+  color: var(--sumi);
+}
+#repo svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+@media (max-width: 860px) {
+  .hright {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
