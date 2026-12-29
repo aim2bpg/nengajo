@@ -158,6 +158,9 @@ def build(debug=False, url=None, repo=None):
         site.mkdir(exist_ok=True)
         (site / "index.html").write_text(page, encoding="utf-8")
         shutil.copy(SRC / "site" / "ogp.png", site / "ogp.png")
+        # Search Console の所有権確認ファイル
+        for proof in (SRC / "site").glob("google*.html"):
+            shutil.copy(proof, site / proof.name)
         (site / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
